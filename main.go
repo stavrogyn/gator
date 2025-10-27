@@ -9,9 +9,9 @@ import (
 	"strings"
 	"time"
 
-	"gogregator/internal/config"
-	"gogregator/internal/database"
-	"gogregator/pkg/rss"
+	"gator/internal/config"
+	"gator/internal/database"
+	"gator/pkg/rss"
 
 	"github.com/google/uuid"
 
@@ -394,7 +394,7 @@ func main() {
 	args := os.Args[1:]
 
 	if len(args) == 0 {
-		fmt.Println("Usage: gogregator <command>")
+		fmt.Println("Usage: gator <command>")
 		os.Exit(1)
 	}
 

@@ -1,10 +1,10 @@
-# gogregator
+# gator
 
 An RSS aggregator CLI tool built with Go and PostgreSQL.
 
 ## Prerequisites
 
-Before running gogregator, ensure you have:
+Before running gator, ensure you have:
 
 - **PostgreSQL** (version 15 or higher) installed and running
 - **Go** (version 1.25 or higher) installed
@@ -23,13 +23,13 @@ Before running gogregator, ensure you have:
 
 ## Installation
 
-Install the gogregator CLI tool:
+Install the gator CLI tool:
 
 ```bash
 go install
 ```
 
-This will install the `gogregator` command to your `$GOPATH/bin` (or `$HOME/go/bin`).
+This will install the `gator` command to your `$GOPATH/bin` (or `$HOME/go/bin`).
 
 Make sure `$HOME/go/bin` is in your `PATH`:
 
@@ -78,51 +78,51 @@ This will set up the database schema with tables for users, feeds, posts, and fe
 
 ## Usage
 
-After setup, you can use gogregator with the following commands:
+After setup, you can use gator with the following commands:
 
 ### User Management
 
-- **`gogregator register <username>`** - Create a new user account
-- **`gogregator login <username>`** - Log in as a specific user
-- **`gogregator users`** - List all users (current user marked with \*)
-- **`gogregator reset`** - Reset the current user session
+- **`gator register <username>`** - Create a new user account
+- **`gator login <username>`** - Log in as a specific user
+- **`gator users`** - List all users (current user marked with \*)
+- **`gator reset`** - Reset the current user session
 
 ### Feed Management
 
-- **`gogregator addfeed <url>`** - Add a new RSS feed to follow (requires login)
-- **`gogregator feeds`** - List all feeds
-- **`gogregator follow <url>`** - Follow an existing feed (requires login)
-- **`gogregator following`** - Show feeds you're following (requires login)
-- **`gogregator unfollow <url>`** - Unfollow a feed (requires login)
+- **`gator addfeed <url>`** - Add a new RSS feed to follow (requires login)
+- **`gator feeds`** - List all feeds
+- **`gator follow <url>`** - Follow an existing feed (requires login)
+- **`gator following`** - Show feeds you're following (requires login)
+- **`gator unfollow <url>`** - Unfollow a feed (requires login)
 
 ### Aggregation
 
-- **`gogregator agg <interval>`** - Start aggregating posts from a feeds table at specified interval (requires login)
-  - Example: `gogregator agg 30s` (every 30 seconds)
-  - Example: `gogregator agg 5m` (every 5 minutes)
+- **`gator agg <interval>`** - Start aggregating posts from a feeds table at specified interval (requires login)
+  - Example: `gator agg 30s` (every 30 seconds)
+  - Example: `gator agg 5m` (every 5 minutes)
 
 ### Browsing Posts
 
-- **`gogregator browse`** - Browse posts from feeds you follow (requires login)
+- **`gator browse`** - Browse posts from feeds you follow (requires login)
 
 ## Examples
 
 ```bash
 # Register and login
-gogregator register alice
-gogregator login alice
+gator register alice
+gator login alice
 
 # Add and follow a feed
-gogregator addfeed https://www.example.com/rss
+gator addfeed https://www.example.com/rss
 
 # Start aggregating posts
-gogregator agg https://www.example.com/rss 1m
+gator agg https://www.example.com/rss 1m
 
 # Browse your feeds
-gogregator browse
+gator browse
 
 # List your followed feeds
-gogregator following
+gator following
 ```
 
 ## Development
@@ -143,7 +143,7 @@ make generate
 ## Project Structure
 
 ```
-gogregator/
+gator/
 ├── main.go                 # Main entry point
 ├── internal/
 │   ├── config/            # Configuration management

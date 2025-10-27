@@ -41,7 +41,7 @@ func FetchFeed(ctx context.Context, url string) (*RSSFeed, error) {
 		return nil, fmt.Errorf("failed to create request: %w", err)
 	}
 
-	req.Header.Set("User-Agent", "gogregator")
+	req.Header.Set("User-Agent", "gator")
 
 	client := &http.Client{}
 
