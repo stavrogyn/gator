@@ -110,7 +110,10 @@ func (q *Queries) GetFeeds(ctx context.Context) ([]GetFeedsRow, error) {
 }
 
 const getNextFeedToFetch = `-- name: GetNextFeedToFetch :one
-SELECT id, created_at, updated_at, last_fetched_at, url, user_id, name FROM feeds WHERE last_fetched_at IS NULL ORDER BY last_fetched_at ASC NULLS FIRST LIMIT 1
+SELECT id, created_at, updated_at, last_fetched_at, url, user_id, name FROM feeds 
+WHERE last_fetched_at IS NULL OR last_fetched_at < NOW() - INTERVAL '15 seconds' 
+ORDER BY last_fetched_at ASC NULLS FIRST 
+LIMIT 1
 `
 
 func (q *Queries) GetNextFeedToFetch(ctx context.Context) (Feed, error) {

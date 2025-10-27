@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 
@@ -206,7 +207,31 @@ func scrapeFeeds(s *state) error {
 	}
 
 	for _, item := range feed.Channel.Item {
-		fmt.Printf("Item: %+v\n", item)
+		publishedAt, err := time.Parse(time.RFC1123, item.PubDate)
+		if err != nil {
+			return fmt.Errorf("failed to parse published at: %w", err)
+		}
+
+		if _, err := s.db.CreatePost(context.Background(), database.CreatePostParams{
+			ID:          uuid.New(),
+			CreatedAt:   time.Now(),
+			UpdatedAt:   time.Now(),
+			Title:       item.Title,
+			Url:         item.Link,
+			Description: item.Description,
+			FeedID:      feedToFetch.ID,
+			PublishedAt: publishedAt,
+		}); err != nil {
+			if strings.Contains(err.Error(), "pq: duplicate key value violates unique constraint \"posts_url_key\"") {
+				fmt.Printf("Post %s already exists\n", item.Title)
+				continue
+			}
+
+			return fmt.Errorf("failed to create post: %w", err)
+		}
+
+		fmt.Printf("Post %s created successfully\n", item.Title)
+		return nil
 	}
 
 	return nil
@@ -305,6 +330,32 @@ func following(s *state, _ command, currentUser database.User) error {
 	return nil
 }
 
+func browse(s *state, cmd command, currentUser database.User) error {
+	var limit int32 = 2
+
+	if len(cmd.args) > 0 {
+		passedLimit, err := strconv.ParseInt(cmd.args[0], 10, 32)
+		if err != nil {
+			return fmt.Errorf("failed to parse limit: %w", err)
+		}
+		limit = int32(passedLimit)
+	}
+
+	posts, err := s.db.GetPostsByUserID(context.Background(), database.GetPostsByUserIDParams{
+		UserID: currentUser.ID,
+		Limit:  limit,
+	})
+	if err != nil {
+		return fmt.Errorf("failed to get posts: %w", err)
+	}
+
+	for _, post := range posts {
+		fmt.Printf("* %s - %s - %s\n", post.Title, post.Url, post.PublishedAt.Format(time.RFC1123))
+	}
+
+	return nil
+}
+
 func main() {
 	config, err := config.Read()
 
@@ -338,6 +389,7 @@ func main() {
 	commands.register("follow", middlewareLoggedIn(follow))
 	commands.register("following", middlewareLoggedIn(following))
 	commands.register("unfollow", middlewareLoggedIn(unfollow))
+	commands.register("browse", middlewareLoggedIn(browse))
 
 	args := os.Args[1:]
 
